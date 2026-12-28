@@ -1,0 +1,113 @@
+.specimen {
+  --specimen-gap: var(--ds-semantic-space-medium);
+
+  padding: 0 var(--specimen-gap);
+}
+
+.specimen :focus-visible {
+  outline: 3px solid var(--link-color);
+  outline-offset: 5px;
+}
+
+.specimen .specimen-skip {
+  position: absolute;
+  top: -100px;
+}
+
+.specimen .specimen-skip:focus {
+  top: 8px;
+  background: var(--background-color);
+}
+
+.specimen .specimen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--specimen-gap);
+  max-width: 1200px;
+  margin: auto;
+  border-bottom: 1px solid var(--dark-color);
+  font-size: var(--body-font-size-xs);
+}
+
+.specimen .specimen-header a {
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.specimen main {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.specimen .specimen-hero {
+  padding: var(--ds-semantic-space-large) 0;
+  max-width: 850px;
+}
+
+.specimen .specimen-eyebrow {
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-xs);
+  letter-spacing: 0.12em;
+}
+
+.specimen .specimen-intro {
+  max-width: 600px;
+  margin-bottom: var(--specimen-gap);
+}
+
+.specimen .specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--specimen-gap);
+}
+
+.specimen .specimen-card {
+  padding: var(--specimen-gap);
+  border: 1px solid var(--dark-color);
+  border-radius: var(--ds-semantic-radius);
+}
+
+.specimen .specimen-swatch {
+  height: 120px;
+  border-radius: var(--ds-semantic-radius);
+}
+
+.specimen .specimen-swatch-accent {
+  background: var(--link-color);
+}
+
+.specimen .specimen-swatch-surface {
+  background: var(--light-color);
+  border: 1px solid var(--dark-color);
+}
+
+.specimen .specimen-workflow {
+  margin: var(--ds-semantic-space-large) 0;
+  padding: var(--specimen-gap);
+  border-radius: var(--ds-semantic-radius);
+  background: var(--light-color);
+  scroll-margin-top: var(--specimen-gap);
+}
+
+.specimen .specimen-workflow li {
+  margin-bottom: var(--ds-semantic-space-small);
+}
+
+.specimen .specimen-note,
+.specimen .specimen-footer {
+  font-size: var(--body-font-size-xs);
+  color: var(--dark-color);
+}
+
+.specimen .specimen-footer {
+  max-width: 1200px;
+  margin: auto;
+  padding: var(--specimen-gap) 0;
+}
+
+@media (width < 600px) {
+  .specimen .specimen-header span {
+    display: none;
+  }
+}

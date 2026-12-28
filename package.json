@@ -1,24 +1,32 @@
 {
-  "name": "@adobe/aem-boilerplate",
+  "name": "eds-design-sync",
   "private": true,
   "version": "1.3.0",
-  "description": "Starter project for Adobe Helix",
+  "description": "EDS and Tokens Studio design-to-code showcase",
   "scripts": {
-    "lint:js": "eslint .",
+    "lint:js": "eslint . --ext .js,.mjs",
     "lint:css": "stylelint \"blocks/**/*.css\" \"styles/*.css\"",
     "lint": "npm run lint:js && npm run lint:css",
-    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix"
+    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix",
+    "tokens:build": "node tools/build-tokens.mjs",
+    "tokens:check": "node tools/build-tokens.mjs --check",
+    "test": "node --test test/*.test.mjs",
+    "check": "npm run tokens:check && npm test && npm run lint",
+    "preview": "node tools/preview.mjs"
+  },
+  "engines": {
+    "node": ">=24.15.0 <25"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adobe/aem-boilerplate.git"
+    "url": "git+https://github.com/tanveerk22/eds-design-sync.git"
   },
   "author": "Adobe",
   "license": "Apache License 2.0",
   "bugs": {
-    "url": "https://github.com/adobe/aem-boilerplate/issues"
+    "url": "https://github.com/tanveerk22/eds-design-sync/issues"
   },
-  "homepage": "https://github.com/adobe/aem-boilerplate#readme",
+  "homepage": "https://github.com/tanveerk22/eds-design-sync#readme",
   "devDependencies": {
     "@babel/eslint-parser": "7.29.20",
     "eslint": "8.57.1",

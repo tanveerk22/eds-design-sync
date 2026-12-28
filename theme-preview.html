@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Design Sync — theme specimen</title>
+    <meta name="description" content="An original token-driven specimen for the EDS design-sync workflow.">
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/specimen.css">
+  </head>
+  <body class="appear specimen">
+    <a class="specimen-skip" href="#main">Skip to content</a>
+    <header class="specimen-header">
+      <a href="/theme-preview.html" aria-label="Design Sync home">DS / DESIGN SYNC</a>
+      <span>EXPERIENCE WORKSPACE × EDS</span>
+    </header>
+    <main id="main">
+      <section class="specimen-hero">
+        <p class="specimen-eyebrow">01 / THE FOUNDATION</p>
+        <h1>One design language.<br>From canvas to code.</h1>
+        <p class="specimen-intro">A shared set of tokens. A reviewable change. An intentional release.
+          This original specimen is the first step, not the migrated homepage.</p>
+        <p><a class="button accent" href="#workflow">Explore the workflow</a></p>
+      </section>
+      <section class="specimen-grid" aria-label="Theme specimens">
+        <article class="specimen-card">
+          <div class="specimen-swatch specimen-swatch-accent" role="img" aria-label="Current accent color"></div>
+          <p class="specimen-eyebrow">COLOR / ACCENT</p>
+          <h2>Start with a change</h2>
+          <p>Edit <code>semantic.color.accent</code> in Tokens Studio. The swatch and buttons
+            use the same generated CSS variable.</p>
+          <a href="#workflow">Follow its journey →</a>
+        </article>
+        <article class="specimen-card">
+          <div class="specimen-swatch specimen-swatch-surface" role="img" aria-label="Current surface color"></div>
+          <p class="specimen-eyebrow">TYPE / SPACE / SHAPE</p>
+          <h2>Make it a system</h2>
+          <p>Typography, spacing and corners are managed tokens too.
+            Layout and interaction remain explicitly engineered.</p>
+          <a class="button secondary" href="#workflow">Review the process</a>
+        </article>
+      </section>
+      <section id="workflow" class="specimen-workflow">
+        <p class="specimen-eyebrow">02 / THE HANDOFF</p>
+        <h2>Design. Review. Deliver.</h2>
+        <ol>
+          <li><strong>UX</strong> changes a managed token and pushes to a design branch.</li>
+          <li><strong>Automation</strong> validates tokens, generates CSS and opens a PR.</li>
+          <li><strong>QA</strong> reviews the exact branch preview across agreed viewports.</li>
+          <li><strong>Architect</strong> approves the change for merge into main.</li>
+        </ol>
+        <p class="specimen-note">Local foundation only. GitHub publishing, Figma connection and DA
+          content activation are separate setup steps. No reference-brand assets are included.</p>
+      </section>
+    </main>
+    <footer class="specimen-footer">DESIGN SYNC / An EDS architecture showcase</footer>
+  </body>
+</html>

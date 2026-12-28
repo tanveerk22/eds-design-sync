@@ -1,0 +1,46 @@
+/* Generated from tokens/tokens.json. Do not edit. */
+:root,
+:host {
+  --ds-primitive-font-family-body: arial;
+  --ds-primitive-font-family-heading: georgia;
+  --ds-primitive-palette-green: #176b52;
+  --ds-primitive-palette-green-dark: #10513e;
+  --ds-primitive-palette-ink: #182b27;
+  --ds-primitive-palette-mist: #f4f4ef;
+  --ds-primitive-palette-muted: #465651;
+  --ds-primitive-palette-paper: #fff;
+  --ds-primitive-space-scale-large: 48px;
+  --ds-primitive-space-scale-medium: 24px;
+  --ds-primitive-space-scale-small: 8px;
+  --ds-semantic-color-accent: #176b52;
+  --ds-semantic-color-accent-hover: #10513e;
+  --ds-semantic-color-background: #fff;
+  --ds-semantic-color-muted: #465651;
+  --ds-semantic-color-surface: #f4f4ef;
+  --ds-semantic-color-text: #182b27;
+  --ds-semantic-desktop-size-body-m: 18px;
+  --ds-semantic-desktop-size-body-s: 16px;
+  --ds-semantic-desktop-size-body-xs: 14px;
+  --ds-semantic-desktop-size-heading-l: 28px;
+  --ds-semantic-desktop-size-heading-m: 22px;
+  --ds-semantic-desktop-size-heading-s: 20px;
+  --ds-semantic-desktop-size-heading-xl: 36px;
+  --ds-semantic-desktop-size-heading-xs: 18px;
+  --ds-semantic-desktop-size-heading-xxl: 45px;
+  --ds-semantic-font-body: arial;
+  --ds-semantic-font-heading: georgia;
+  --ds-semantic-nav-height: 64px;
+  --ds-semantic-radius: 12px;
+  --ds-semantic-size-body-m: 22px;
+  --ds-semantic-size-body-s: 19px;
+  --ds-semantic-size-body-xs: 17px;
+  --ds-semantic-size-heading-l: 34px;
+  --ds-semantic-size-heading-m: 27px;
+  --ds-semantic-size-heading-s: 24px;
+  --ds-semantic-size-heading-xl: 44px;
+  --ds-semantic-size-heading-xs: 22px;
+  --ds-semantic-size-heading-xxl: 55px;
+  --ds-semantic-space-large: 48px;
+  --ds-semantic-space-medium: 24px;
+  --ds-semantic-space-small: 8px;
+}
