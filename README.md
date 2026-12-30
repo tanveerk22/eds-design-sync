@@ -6,7 +6,7 @@ The first milestone is an **original, token-driven theme specimen**, not a migra
 ```text
 Figma + Tokens Studio
   -> token JSON on a design branch
-  -> validate + generate committed CSS + open PR       [planned automation]
+  -> validate + generate committed CSS + open PR       [GitHub Action]
   -> QA reviews the EDS branch preview                 [requires site activation]
   -> architect approves -> merge main -> code delivery
 ```
@@ -15,9 +15,12 @@ Figma + Tokens Studio
 
 **Available:** boilerplate, Tokens Studio–compatible single-file tokens, validated
 CSS generation, a theme specimen, and a teammate walkthrough.
-**Not connected yet:** Figma/Tokens Studio, Experience Workspace/DA,
-Code Sync, and the automatic PR pipeline. Repository workflow changes were permission-blocked;
-the original boilerplate workflows remain untouched and are not the planned design pipeline.
+**Token automation:** a push to a `design-*` branch runs the
+[Design tokens workflow](.github/workflows/design-tokens.yaml). It accepts token changes only,
+validates them with tooling from `main`, commits the generated CSS to the same branch and opens
+or updates a PR with preview links. It never merges. Opening the PR requires the repository setting
+**Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
+**Not connected yet:** Experience Workspace / DA content.
 
 ## Show it to a teammate
 
@@ -46,9 +49,9 @@ be verified in your Figma account. Designers will use Tokens Studio instead of e
 
 | Path | Purpose |
 | --- | --- |
-| `tokens/tokens.json` | Tokens Studio single-file storage, authored source |
+| `tokens/**/*.json` | Authored token source; see the folder mapping below |
 | `tools/build-tokens.mjs` | Bounded compiler and validation |
-| `styles/tokens.css` | Generated artifact; never edit manually |
+| `styles/tokens.css`, `styles/theme/`, `styles/components/` | Generated artifacts; never edit manually |
 | `styles/styles.css` | Existing EDS variables mapped to semantic tokens |
 | `head.html` | Loads generated tokens before the EDS styles |
 | `theme-preview.html` | Original standalone theme specimen |
@@ -58,6 +61,22 @@ be verified in your Figma account. Designers will use Tokens Studio instead of e
 EDS still serves plain JS/CSS without a runtime build step. The token-generation command is
 development/CI tooling: generated CSS is committed before Code Sync delivers it.
 No new runtime dependencies or proprietary fonts/assets are included.
+
+## Token folder mapping
+
+`npm run tokens:build` converts every JSON file under `tokens/` to CSS at the same path under
+`styles/`. It removes generated CSS whose source was deleted and never overwrites hand-written CSS.
+
+| Source | Output | Applies to |
+| --- | --- | --- |
+| `tokens/tokens.json` | `styles/tokens.css` | `:root` (base values) |
+| `tokens/theme/dark.json` | `styles/theme/dark.css` | `body.dark`: pages with `theme: dark` metadata |
+| `tokens/components/cards/cards.json` | `styles/components/cards/cards.css` | `.cards`, as `--ds-cards-*` |
+
+- Theme files may only override existing `semantic` tokens. `scripts/scripts.js` loads the theme.
+- Other files are scoped to the class matching their file name. A new component stylesheet must be
+  imported once by its block CSS, as [cards.css](blocks/cards/cards.css) does.
+- Aliases such as `{color.accent}` stay as `var()` references, so themes also reach components.
 
 ## GitHub and site activation
 

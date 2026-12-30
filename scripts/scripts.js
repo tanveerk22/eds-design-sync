@@ -10,6 +10,8 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  getMetadata,
+  toClassName,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -47,6 +49,17 @@ async function loadFonts() {
   } catch (e) {
     // do nothing
   }
+}
+
+/**
+ * Loads the generated stylesheet of each theme named in the page metadata.
+ */
+async function loadThemes() {
+  const themes = getMetadata('theme').split(',').map((theme) => toClassName(theme.trim()));
+  await Promise.all(themes.filter(Boolean).map((theme) => (
+    // a theme class may be styled elsewhere and have no token file
+    loadCSS(`${window.hlx.codeBasePath}/styles/theme/${theme}.css`).catch(() => {})
+  )));
 }
 
 /**
@@ -162,6 +175,7 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  await loadThemes();
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);

@@ -1,0 +1,121 @@
+name: Design tokens
+on:
+  push:
+    branches: ['design-*']
+
+permissions:
+  contents: write
+  pull-requests: write
+  statuses: write
+
+concurrency:
+  group: design-tokens-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Tooling always comes from main; nothing from the design branch is executed.
+      - name: Check out tooling from main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: tooling
+          persist-credentials: false
+      - name: Check out design branch
+        uses: actions/checkout@v7
+        with:
+          path: design
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: tooling/.nvmrc
+
+      - name: Allow only token changes
+        id: guard
+        working-directory: design
+        run: |
+          changed="$(git diff --name-only --no-renames origin/main...HEAD)"
+          if [ -z "$changed" ]; then
+            echo "No changes compared with main."
+            exit 0
+          fi
+          other=''
+          while IFS= read -r file; do
+            case "$file" in
+              tokens/*.json) continue ;;
+              styles/*.css)
+                # Generated stylesheets only; hand-written ones are off limits.
+                manual=''
+                for ref in origin/main HEAD; do
+                  if git cat-file -e "$ref:$file" 2>/dev/null \
+                    && ! git show "$ref:$file" | head -n 1 | grep -q '^/\* Generated from tokens/'; then
+                    manual=yes
+                  fi
+                done
+                [ -z "$manual" ] && continue ;;
+            esac
+            other="$other $file"
+          done <<< "$changed"
+          if [ -n "$other" ]; then
+            echo "::error::Design branches may only change tokens. Also changed:$other"
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Validate tokens and build CSS
+        if: steps.guard.outputs.changed == 'true'
+        working-directory: tooling
+        run: |
+          rm -rf tokens
+          cp -R ../design/tokens tokens
+          npm ci --ignore-scripts
+          npm run tokens:build
+          npm run check
+          node tools/build-tokens.mjs --root ../design
+
+      - name: Commit CSS to the design branch
+        if: steps.guard.outputs.changed == 'true'
+        working-directory: design
+        run: |
+          git add -A styles
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore: rebuild token CSS'
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+          # Pushes made with GITHUB_TOKEN start no workflows, so report on the final commit here.
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$(git rev-parse HEAD)" \
+            -f state=success -f context=design-tokens -f description='Tokens valid, CSS current'
+
+      - name: Open or update the pull request
+        if: steps.guard.outputs.changed == 'true'
+        working-directory: design
+        run: |
+          host="${GITHUB_REPOSITORY#*/}--${GITHUB_REPOSITORY%/*}.aem.page"
+          after="https://$GITHUB_REF_NAME--$host/theme-preview.html"
+          urls="$(printf 'Test URLs:\n- Before: %s\n- After: %s' "https://main--$host/theme-preview.html" "$after")"
+
+          {
+            echo '### Token CSS changes compared with main'
+            echo '```diff'
+            git diff origin/main...HEAD -- styles
+            echo '```'
+            echo "$urls"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          pr="$(gh pr list --head "$GITHUB_REF_NAME" --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$pr" ]; then
+            gh pr create --base main --head "$GITHUB_REF_NAME" \
+              --title "Design tokens: $GITHUB_REF_NAME" --body "$urls" \
+              || echo "::warning::Could not open the PR. Enable 'Allow GitHub Actions to create and approve pull requests', or open it at https://github.com/$GITHUB_REPOSITORY/compare/main...$GITHUB_REF_NAME"
+          else
+            body="$(gh pr view "$pr" --json body --jq .body)"
+            if [[ "$body" != *"$after"* ]]; then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$pr" -f body="$(printf '%s\n\n%s' "$body" "$urls")" --silent
+            fi
+          fi

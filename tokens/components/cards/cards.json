@@ -1,0 +1,7 @@
+{
+  "background": { "value": "{color.background}", "type": "color" },
+  "border": { "value": "#dadada", "type": "color" },
+  "radius": { "value": "0px", "type": "borderRadius" },
+  "gap": { "value": "{space.medium}", "type": "spacing" },
+  "padding": { "value": "16px", "type": "spacing" }
+}

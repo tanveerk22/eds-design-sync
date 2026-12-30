@@ -1,0 +1,8 @@
+/* Generated from tokens/components/cards/cards.json. Do not edit. */
+.cards {
+  --ds-cards-background: var(--ds-semantic-color-background);
+  --ds-cards-border: #dadada;
+  --ds-cards-gap: var(--ds-semantic-space-medium);
+  --ds-cards-padding: 16px;
+  --ds-cards-radius: 0px;
+}
