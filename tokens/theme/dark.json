@@ -1,0 +1,10 @@
+{
+  "color": {
+    "background": { "value": "#12171c", "type": "color" },
+    "surface": { "value": "#232a31", "type": "color" },
+    "text": { "value": "#ffffff", "type": "color" },
+    "muted": { "value": "#a3acb5", "type": "color" },
+    "accent": { "value": "#8ab8ff", "type": "color" },
+    "accent-hover": { "value": "#b8d4ff", "type": "color" }
+  }
+}

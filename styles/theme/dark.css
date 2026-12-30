@@ -1,0 +1,9 @@
+/* Generated from tokens/theme/dark.json. Do not edit. */
+body.dark {
+  --ds-semantic-color-accent: #8ab8ff;
+  --ds-semantic-color-accent-hover: #b8d4ff;
+  --ds-semantic-color-background: #12171c;
+  --ds-semantic-color-muted: #a3acb5;
+  --ds-semantic-color-surface: #232a31;
+  --ds-semantic-color-text: #fff;
+}

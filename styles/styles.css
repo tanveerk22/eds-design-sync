@@ -10,8 +10,10 @@
  * governing permissions and limitations under the License.
  */
 
+/* also set on body, so that theme overrides on body.{theme} reach these variables */
 :root,
-:host {
+:host,
+body {
   /* colors */
   --background-color: var(--ds-semantic-color-background);
   --light-color: var(--ds-semantic-color-surface);
@@ -56,7 +58,8 @@
 
 @media (width >= 900px) {
   :root,
-  :host {
+  :host,
+  body {
     /* body sizes */
     --body-font-size-m: var(--ds-semantic-desktop-size-body-m);
     --body-font-size-s: var(--ds-semantic-desktop-size-body-s);

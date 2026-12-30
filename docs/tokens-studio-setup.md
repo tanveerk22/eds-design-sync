@@ -27,9 +27,11 @@ installation is claimed by this repository.
    and long names for predictable EDS hostnames). Pull before editing an existing branch.
 7. Change `color.accent` in the semantic set, then push with a useful change description.
    Confirm that the GitHub diff updates only `tokens/tokens.json` initially.
-8. When the planned automation is activated, it generates CSS on that branch, opens a PR and
-   supplies the EDS preview link. Until then the architect runs `npm run tokens:build` and
-   `npm run check` manually; there is no automatic PR in the current skeleton.
+8. For branches named `design-*`, the **Design tokens** GitHub Action validates the tokens,
+   commits the generated CSS to that branch and opens a PR with the EDS preview link. See the run
+   and its CSS changes in the repository's **Actions** tab. Pull in Tokens Studio before the next
+   edit, because the Action adds a commit to your branch.
+   A branch created before the Action reached `main` must be updated from `main` first.
 9. After merge, pull `main` into Tokens Studio. Use a fresh design branch per change, or rebase
    an existing one before reuse so it does not drift from approved tooling.
 
@@ -38,6 +40,15 @@ single-file storage and makes no assumption that a paid license exists. Verify a
 version and export settings when connecting; the compiler deliberately rejects unsupported formats.
 
 ## Supported contract
+
+Theme and component files live beside `tokens.json` (see the
+[folder mapping](../README.md#token-folder-mapping)). Single-file sync manages only `tokens.json`,
+so edit those other files in GitHub. Tokens Studio folder sync (a Pro feature, storage path
+`tokens`) can write them from sets named like `theme/dark`; the base sets then become
+`primitive.json` and `semantic.json`, which the converter also accepts.
+
+The base file (`tokens/tokens.json`) follows these rules; theme and component files use the same
+value formats and types:
 
 - Single JSON file with exactly `primitive` and `semantic` token sets and
   `$metadata.tokenSetOrder: ["primitive", "semantic"]`.
