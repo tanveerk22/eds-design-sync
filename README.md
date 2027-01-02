@@ -8,7 +8,7 @@ Figma + Tokens Studio
   -> token JSON on a design branch
   -> validate + generate committed CSS + open PR       [GitHub Action]
   -> QA reviews the EDS branch preview                 [requires site activation]
-  -> architect approves -> merge main -> code delivery
+  -> architect approves -> merge design-theme-demo
 ```
 
 **Repository:** https://github.com/tanveerk22/eds-design-sync (public).
@@ -17,8 +17,12 @@ Figma + Tokens Studio
 CSS generation, a theme specimen, and a teammate walkthrough.
 **Token automation:** a push to a `design-*` branch runs the
 [Design tokens workflow](.github/workflows/design-tokens.yaml). It accepts token changes only,
-validates them with tooling from `main`, commits the generated CSS to the same branch and opens
-or updates a PR with preview links. It never merges. Opening the PR requires the repository setting
+validates them with tooling from `design-theme-demo`, commits the generated CSS to the same
+branch and opens or updates a PR into `design-theme-demo` with preview links. It never merges.
+`design-theme-demo` is the default base branch. To use another, set the repository variable
+`DESIGN_BASE_BRANCH` under **Settings → Secrets and variables → Actions → Variables**. The new
+branch must already contain the converter and this workflow. Opening the PR requires the
+repository setting
 **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
 **Not connected yet:** Experience Workspace / DA content.
 
@@ -93,8 +97,9 @@ Install [AEM Code Sync](https://github.com/apps/aem-code-sync/installations/new)
 The target main preview is `https://main--eds-design-sync--tanveerk22.aem.page/`.
 The standalone specimen target is
 `https://main--eds-design-sync--tanveerk22.aem.page/theme-preview.html`.
-For Tokens Studio, configure repository `tanveerk22/eds-design-sync`, branch `main`,
-file `tokens/tokens.json`, and **Pull first**. Use `design-theme-demo` for changes.
+For Tokens Studio, configure repository `tanveerk22/eds-design-sync`, file `tokens/tokens.json`,
+and **Pull first**. For each change, set the branch to a new `design-*` branch created from
+`design-theme-demo`.
 No live site is claimed. Merging code into main and publishing DA content are separate operations.
 
 ## Sources

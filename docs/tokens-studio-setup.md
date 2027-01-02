@@ -16,24 +16,26 @@ installation is claimed by this repository.
    fine-grained GitHub credential restricted to that repository with Contents read/write.
    Enter it only in the plugin's GitHub provider configuration, never a repository file or chat.
    GitHub permissions do not restrict writes to a folder, so protect main and review access.
-3. Configure GitHub sync: repository `OWNER/REPOSITORY`, initial branch `main`,
+3. Configure GitHub sync: repository `OWNER/REPOSITORY`, initial branch `design-theme-demo`,
    **single file** path `tokens/tokens.json`. Save and **Pull first**, rather than replacing
    the seeded repository data with an empty Figma file.
 4. Check the `primitive` and `semantic` sets are available; enable semantic and make primitive
    available as the source for references. Both sets must participate in alias resolution.
 5. Apply tokens to a small Figma specimen: surface, text, accent button, body/heading typography
    and spacing. Use the actual installed font family names; the seed uses Arial and Georgia.
-6. Create/select a short, lowercase branch such as `design-theme-demo` (avoid `/`, double hyphens,
-   and long names for predictable EDS hostnames). Pull before editing an existing branch.
+6. Create a short, lowercase branch such as `design-accent-test` from `design-theme-demo` (avoid
+   `/`, double hyphens, and long names for predictable EDS hostnames) and select it. Without Pro,
+   create it on GitHub and set the **Branch** field in the sync provider settings. Never push
+   edits straight to `design-theme-demo`. Pull before editing an existing branch.
 7. Change `color.accent` in the semantic set, then push with a useful change description.
    Confirm that the GitHub diff updates only `tokens/tokens.json` initially.
 8. For branches named `design-*`, the **Design tokens** GitHub Action validates the tokens,
    commits the generated CSS to that branch and opens a PR with the EDS preview link. See the run
    and its CSS changes in the repository's **Actions** tab. Pull in Tokens Studio before the next
    edit, because the Action adds a commit to your branch.
-   A branch created before the Action reached `main` must be updated from `main` first.
-9. After merge, pull `main` into Tokens Studio. Use a fresh design branch per change, or rebase
-   an existing one before reuse so it does not drift from approved tooling.
+   An older design branch must be updated from `design-theme-demo` to pick up Action changes.
+9. After merge, pull `design-theme-demo` into Tokens Studio. Use a fresh design branch per change,
+   or rebase an existing one before reuse so it does not drift from approved tooling.
 
 Multi-file sync and advanced theme features may require Tokens Studio Pro. This milestone uses
 single-file storage and makes no assumption that a paid license exists. Verify actual plugin
