@@ -178,6 +178,17 @@ async function loadEager(doc) {
   await loadThemes();
   const main = doc.querySelector('main');
   if (main) {
+    if (getMetadata('template') === 'homepage') {
+      await loadCSS(`${window.hlx.codeBasePath}/styles/homepage.css`);
+      main.id = main.id || 'main-content';
+      if (!doc.querySelector('.skip-link')) {
+        const skipLink = document.createElement('a');
+        skipLink.className = 'skip-link';
+        skipLink.href = `#${main.id}`;
+        skipLink.textContent = 'Skip to content';
+        doc.body.prepend(skipLink);
+      }
+    }
     decorateMain(main);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);

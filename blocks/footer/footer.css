@@ -6,15 +6,35 @@ footer {
 footer .footer > div {
   margin: auto;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: var(--ds-semantic-space-large) 24px;
+  display: grid;
+  gap: var(--ds-semantic-space-medium);
 }
 
 footer .footer p {
+  margin: 0 0 var(--ds-semantic-space-small);
+}
+
+footer .footer strong {
+  color: var(--text-color);
+  letter-spacing: 0.08em;
+}
+
+footer .footer ul {
+  display: grid;
+  gap: var(--ds-semantic-space-small);
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 @media (width >= 900px) {
   footer .footer > div {
-    padding: 40px 32px 24px;
+    grid-template-columns: 1fr 1fr;
+    padding: var(--ds-semantic-space-large) 32px;
+  }
+
+  footer .footer ul {
+    grid-template-columns: 1fr 1fr;
   }
 }

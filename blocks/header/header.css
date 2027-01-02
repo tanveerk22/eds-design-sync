@@ -1,6 +1,7 @@
 /* header and nav layout */
 header .nav-wrapper {
   background-color: var(--background-color);
+  border-bottom: 1px solid color-mix(in srgb, var(--text-color) 15%, transparent);
   width: 100%;
   z-index: 2;
   position: fixed;
@@ -56,13 +57,17 @@ header nav a:any-link {
 /* hamburger */
 header nav .nav-hamburger {
   grid-area: hamburger;
-  height: 22px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
 }
 
 header nav .nav-hamburger button {
-  height: 22px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   margin: 0;
   border: 0;
   border-radius: 0;
@@ -72,6 +77,7 @@ header nav .nav-hamburger button {
   overflow: initial;
   text-overflow: initial;
   white-space: initial;
+  cursor: pointer;
 }
 
 header nav .nav-hamburger-icon,
@@ -137,10 +143,12 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 /* brand */
 header .nav-brand {
   grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
+  flex-basis: auto;
+  font-size: var(--body-font-size-xs);
   font-weight: 700;
   line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 
 header nav .nav-brand img {
@@ -270,4 +278,33 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+}
+
+header nav .nav-sections a {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+}
+
+header nav .nav-tools .button {
+  min-height: 44px;
+  font-size: var(--body-font-size-xs);
+}
+
+@media (width < 900px) {
+  header nav {
+    gap: 0 var(--ds-semantic-space-small);
+  }
+
+  header nav[aria-expanded='false'] .nav-tools {
+    display: none;
+  }
+}
+
+@media (width >= 900px) {
+  header nav .nav-sections {
+    display: flex;
+    justify-content: flex-end;
+  }
 }

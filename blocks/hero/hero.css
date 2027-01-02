@@ -35,3 +35,82 @@
     padding: 40px 32px;
   }
 }
+
+.hero-container:has(.hero.banner) {
+  background-color: var(--light-color);
+}
+
+.hero-container:has(.hero.banner) .hero-wrapper {
+  max-width: 1200px;
+  padding: 0 24px;
+}
+
+.hero.banner {
+  box-sizing: border-box;
+  min-height: unset;
+  padding: var(--ds-semantic-space-large) 0;
+  isolation: isolate;
+}
+
+.hero.banner > div {
+  position: relative;
+  z-index: 1;
+}
+
+.hero.banner h1 {
+  margin: 0 0 var(--ds-semantic-space-medium);
+  color: var(--text-color);
+  font-size: clamp(var(--heading-font-size-xl), 5vw, var(--heading-font-size-xxl));
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.hero.banner p {
+  max-width: 40rem;
+}
+
+.hero.banner strong {
+  font-size: var(--body-font-size-xs);
+  letter-spacing: 0.1em;
+}
+
+.hero.banner .button-wrapper {
+  display: inline-block;
+  margin: var(--ds-semantic-space-medium) var(--ds-semantic-space-small) 0 0;
+}
+
+.hero.banner a.button {
+  min-height: 44px;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (width >= 900px) {
+  .hero-container:has(.hero.banner) .hero-wrapper {
+    padding: 0 32px;
+  }
+
+  .hero.banner {
+    min-height: 480px;
+    padding: calc(var(--ds-semantic-space-large) * 1.5) 0;
+  }
+
+  .hero.banner > div {
+    max-width: 58%;
+  }
+
+  .hero.banner::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 34%;
+    height: 340px;
+    border-radius: calc(var(--ds-semantic-radius) * 2);
+    background:
+      radial-gradient(circle at 50% 50%, transparent 0 24%, var(--background-color) 24.5% 25%, transparent 25.5% 38%, var(--background-color) 38.5% 39%, transparent 39.5%),
+      linear-gradient(135deg, transparent 45%, color-mix(in srgb, var(--background-color) 25%, transparent) 45% 55%, transparent 55%),
+      var(--link-color);
+    transform: translateY(-50%) rotate(-6deg);
+  }
+}
