@@ -1,0 +1,118 @@
+.homepage :focus-visible {
+  outline: 3px solid var(--link-color);
+  outline-offset: 5px;
+}
+
+.homepage .skip-link {
+  position: absolute;
+  top: 0;
+  left: var(--ds-semantic-space-medium);
+  z-index: 5;
+  padding: var(--ds-semantic-space-small) var(--ds-semantic-space-medium);
+  background: var(--background-color);
+  transform: translateY(-150%);
+}
+
+.homepage .skip-link:focus {
+  transform: translateY(0);
+}
+
+.homepage main {
+  scroll-margin-top: var(--nav-height);
+}
+
+.homepage h2,
+.homepage h3 {
+  margin-top: 0;
+}
+
+.homepage h2 {
+  scroll-margin-top: calc(var(--nav-height) + var(--ds-semantic-space-medium));
+}
+
+.homepage main .section {
+  margin: calc(var(--ds-semantic-space-large) * 1.5) 0;
+}
+
+.homepage main .section.hero-container {
+  margin: 0;
+}
+
+.homepage .features .cards {
+  margin-top: var(--ds-semantic-space-large);
+}
+
+.homepage .features .cards > ul {
+  grid-template-columns: 1fr;
+}
+
+.homepage .features .cards h3 {
+  font-size: var(--heading-font-size-s);
+}
+
+.homepage .features .cards p {
+  font-size: var(--body-font-size-s);
+}
+
+.homepage main .section.workflow {
+  margin: 0;
+  padding: calc(var(--ds-semantic-space-large) * 1.5) 0;
+}
+
+.homepage .workflow ol {
+  display: grid;
+  gap: var(--ds-semantic-space-medium);
+  margin-top: var(--ds-semantic-space-large);
+  padding: 0;
+  list-style: none;
+  counter-reset: workflow;
+}
+
+.homepage .workflow li {
+  padding: var(--ds-semantic-space-medium);
+  border-radius: var(--ds-semantic-radius);
+  background-color: var(--background-color);
+  font-size: var(--body-font-size-s);
+  counter-increment: workflow;
+}
+
+.homepage .workflow li::before {
+  content: '0' counter(workflow);
+  display: block;
+  margin-bottom: var(--ds-semantic-space-medium);
+  color: var(--link-color);
+  font-size: var(--heading-font-size-m);
+}
+
+.homepage .features .cards > ul > li::before {
+  content: '';
+  display: block;
+  width: var(--ds-semantic-space-large);
+  height: var(--ds-semantic-space-small);
+  margin: var(--ds-cards-padding);
+  border-radius: var(--ds-semantic-radius);
+  background-color: var(--link-color);
+}
+
+.homepage .next-step {
+  text-align: center;
+}
+
+.homepage .next-step .button-wrapper {
+  margin-top: var(--ds-semantic-space-medium);
+}
+
+.homepage a.button {
+  min-height: 44px;
+  white-space: normal;
+}
+
+@media (width >= 900px) {
+  .homepage .features .cards > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .homepage .workflow ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
