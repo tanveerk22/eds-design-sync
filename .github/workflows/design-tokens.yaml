@@ -1,6 +1,7 @@
 name: Design tokens
 on:
   push:
+    # A push to the base branch itself is a no-op: it has no changes compared with itself.
     branches: ['design-*']
 
 permissions:
@@ -17,12 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
+      # The branch design PRs merge into. Override with the repository variable of this name.
+      BASE_BRANCH: ${{ vars.DESIGN_BASE_BRANCH || 'design-theme-demo' }}
     steps:
-      # Tooling always comes from main; nothing from the design branch is executed.
-      - name: Check out tooling from main
+      # Tooling always comes from the base branch; nothing from the design branch is executed.
+      - name: Check out tooling from the base branch
         uses: actions/checkout@v7
         with:
-          ref: main
+          ref: ${{ env.BASE_BRANCH }}
           path: tooling
           persist-credentials: false
       - name: Check out design branch
@@ -38,9 +41,9 @@ jobs:
         id: guard
         working-directory: design
         run: |
-          changed="$(git diff --name-only --no-renames origin/main...HEAD)"
+          changed="$(git diff --name-only --no-renames "origin/$BASE_BRANCH...HEAD")"
           if [ -z "$changed" ]; then
-            echo "No changes compared with main."
+            echo "No changes compared with $BASE_BRANCH."
             exit 0
           fi
           other=''
@@ -50,7 +53,7 @@ jobs:
               styles/*.css)
                 # Generated stylesheets only; hand-written ones are off limits.
                 manual=''
-                for ref in origin/main HEAD; do
+                for ref in "origin/$BASE_BRANCH" HEAD; do
                   if git cat-file -e "$ref:$file" 2>/dev/null \
                     && ! git show "$ref:$file" | head -n 1 | grep -q '^/\* Generated from tokens/'; then
                     manual=yes
@@ -98,21 +101,21 @@ jobs:
         run: |
           host="${GITHUB_REPOSITORY#*/}--${GITHUB_REPOSITORY%/*}.aem.page"
           after="https://$GITHUB_REF_NAME--$host/theme-preview.html"
-          urls="$(printf 'Test URLs:\n- Before: %s\n- After: %s' "https://main--$host/theme-preview.html" "$after")"
+          urls="$(printf 'Test URLs:\n- Before: %s\n- After: %s' "https://$BASE_BRANCH--$host/theme-preview.html" "$after")"
 
           {
-            echo '### Token CSS changes compared with main'
+            echo "### Token CSS changes compared with $BASE_BRANCH"
             echo '```diff'
-            git diff origin/main...HEAD -- styles
+            git diff "origin/$BASE_BRANCH...HEAD" -- styles
             echo '```'
             echo "$urls"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          pr="$(gh pr list --head "$GITHUB_REF_NAME" --base main --state open --json number --jq '.[0].number // empty')"
+          pr="$(gh pr list --head "$GITHUB_REF_NAME" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$pr" ]; then
-            gh pr create --base main --head "$GITHUB_REF_NAME" \
+            gh pr create --base "$BASE_BRANCH" --head "$GITHUB_REF_NAME" \
               --title "Design tokens: $GITHUB_REF_NAME" --body "$urls" \
-              || echo "::warning::Could not open the PR. Enable 'Allow GitHub Actions to create and approve pull requests', or open it at https://github.com/$GITHUB_REPOSITORY/compare/main...$GITHUB_REF_NAME"
+              || echo "::warning::Could not open the PR. Enable 'Allow GitHub Actions to create and approve pull requests', or open it at https://github.com/$GITHUB_REPOSITORY/compare/$BASE_BRANCH...$GITHUB_REF_NAME"
           else
             body="$(gh pr view "$pr" --json body --jq .body)"
             if [[ "$body" != *"$after"* ]]; then
